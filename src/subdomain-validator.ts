@@ -202,6 +202,18 @@ export class SubdomainValidator {
       try {
         const response = await this.dnsTester.queryDNSRaw(query, 5000);
         
+        // レスポンスエラーがある場合はログ出力
+        if (response.error) {
+          this.logger.warn(`DNS応答エラー`, {
+            subdomain,
+            fullDomain,
+            resolver: resolver.name,
+            error: response.error,
+            errorType: this.categorizeError(response.error),
+            responseTime: response.responseTime
+          });
+        }
+        
         const result: ValidationResult = {
           subdomain,
           fullDomain,
@@ -221,15 +233,26 @@ export class SubdomainValidator {
         }
 
       } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        
         const result: ValidationResult = {
           subdomain,
           fullDomain,
           resolver: resolver.name,
           exists: false,
           responseTime: 5000,
-          error: error instanceof Error ? error.message : String(error),
+          error: errorMessage,
           timestamp: Date.now()
         };
+
+        // エラー発生時のリアルタイムログ
+        this.logger.warn(`DNS解決例外エラー`, {
+          subdomain,
+          fullDomain,
+          resolver: resolver.name,
+          error: errorMessage,
+          errorType: this.categorizeError(errorMessage)
+        });
 
         this.results.push(result);
         this.updateStats(result);
@@ -314,6 +337,18 @@ export class SubdomainValidator {
       try {
         const response = await this.dnsTester.queryDNSRaw(query, 5000);
         
+        // レスポンスエラーがある場合はログ出力
+        if (response.error) {
+          this.logger.warn(`DNS応答エラー (Work Stealing)`, {
+            subdomain,
+            fullDomain,
+            resolver: resolver.name,
+            error: response.error,
+            errorType: this.categorizeError(response.error),
+            responseTime: response.responseTime
+          });
+        }
+        
         const result: ValidationResult = {
           subdomain,
           fullDomain,
@@ -333,15 +368,26 @@ export class SubdomainValidator {
         }
 
       } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        
         const result: ValidationResult = {
           subdomain,
           fullDomain,
           resolver: resolver.name,
           exists: false,
           responseTime: 5000,
-          error: error instanceof Error ? error.message : String(error),
+          error: errorMessage,
           timestamp: Date.now()
         };
+
+        // エラー発生時のリアルタイムログ
+        this.logger.warn(`DNS解決例外エラー (Work Stealing)`, {
+          subdomain,
+          fullDomain,
+          resolver: resolver.name,
+          error: errorMessage,
+          errorType: this.categorizeError(errorMessage)
+        });
 
         this.results.push(result);
         this.updateStats(result);
@@ -481,6 +527,10 @@ export class SubdomainValidator {
     console.log(`エラー: ${this.stats.errors}`);
     console.log(`平均レスポンス時間: ${this.stats.avgResponseTime.toFixed(1)}ms`);
     
+    // 合算QPS計算と表示
+    const totalActualQps = Object.values(resolverStats).reduce((sum, stats) => sum + stats.actualQps, 0);
+    console.log(`合算QPS: ${totalActualQps.toFixed(1)} QPS`);
+    
     // リゾルバーごとの実績QPS表示（個別の処理時間を使用）
     console.log('\nリゾルバー別実績:');
     Object.entries(resolverStats).forEach(([resolver, stats]) => {
@@ -497,6 +547,20 @@ export class SubdomainValidator {
     
     if (totalStealing.events > 0) {
       console.log(`\nWork Stealing統計: ${totalStealing.stolen}個のタスクが${totalStealing.events}回の盗み操作で再配分されました`);
+    }
+
+    // エラー詳細統計
+    if (this.stats.errors > 0) {
+      const errorStats: { [errorType: string]: number } = {};
+      this.results.filter(r => r.error).forEach(r => {
+        const errorType = this.categorizeError(r.error!);
+        errorStats[errorType] = (errorStats[errorType] || 0) + 1;
+      });
+
+      console.log('\nエラー詳細統計:');
+      Object.entries(errorStats).forEach(([errorType, count]) => {
+        console.log(`  ${errorType}: ${count}回`);
+      });
     }
     
     if (existingDomains.length > 0) {
@@ -568,6 +632,17 @@ export class SubdomainValidator {
     });
     
     return stats;
+  }
+
+  private categorizeError(error: string): string {
+    if (error.includes('TIMEOUT') || error.includes('timeout')) return 'TIMEOUT';
+    if (error.includes('NXDOMAIN')) return 'NXDOMAIN';
+    if (error.includes('SERVFAIL')) return 'SERVFAIL';
+    if (error.includes('REFUSED')) return 'REFUSED';
+    if (error.includes('ENOTFOUND')) return 'ENOTFOUND';
+    if (error.includes('ECONNREFUSED')) return 'ECONNREFUSED';
+    if (error.includes('ETIMEDOUT')) return 'ETIMEDOUT';
+    return 'UNKNOWN';
   }
 
   private distributeSubdomains(subdomains: string[], numChunks: number): string[][] {
