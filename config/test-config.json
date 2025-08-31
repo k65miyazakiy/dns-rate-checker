@@ -1,0 +1,36 @@
+{
+  "dnsServers": [
+    {
+      "name": "Cloudflare",
+      "address": "1.1.1.1",
+      "description": "Cloudflare Public DNS"
+    },
+    {
+      "name": "Google",
+      "address": "8.8.8.8",
+      "description": "Google Public DNS"
+    },
+    {
+      "name": "Quad9",
+      "address": "9.9.9.9",
+      "description": "Quad9 Public DNS"
+    }
+  ],
+  "testDomains": [
+    "google.com",
+    "github.com",
+    "stackoverflow.com",
+    "wikipedia.org",
+    "amazon.com",
+    "microsoft.com",
+    "apple.com",
+    "youtube.com",
+    "facebook.com",
+    "twitter.com"
+  ],
+  "queryTypes": ["A", "AAAA", "TXT", "MX"],
+  "rateSteps": [1, 5, 10, 25, 50, 100],
+  "testDurationSec": 30,
+  "maxConcurrentQueries": 1000,
+  "timeoutMs": 5000
+}

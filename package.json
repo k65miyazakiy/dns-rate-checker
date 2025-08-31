@@ -1,0 +1,37 @@
+{
+  "name": "dns-rate-check",
+  "version": "1.0.0",
+  "description": "DNS rate limit investigation tool for public DNS servers",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "test-conn": "ts-node src/test-connectivity.ts",
+    "validate-subdomains": "ts-node src/subdomain-cli.ts",
+    "validate-subdomains-built": "node dist/subdomain-cli.js",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "dns",
+    "rate-limit",
+    "osint",
+    "cloud-run"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dns-packet": "^5.6.1",
+    "winston": "^3.11.0",
+    "@google-cloud/storage": "^7.7.0"
+  },
+  "devDependencies": {
+    "@types/dns-packet": "^5.6.5",
+    "@types/node": "^24.3.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
