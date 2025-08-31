@@ -1,0 +1,200 @@
+2025-08-31 22:48:54.955 JST
+Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.
+2025-08-31 22:48:56.445 JST
+設定ファイルを読み込みました {"rateSteps":6,"servers":3,"testDomains":10,"timestamp":"2025-08-31T13:48:56.385Z"}
+2025-08-31 22:48:56.445 JST
+全サーバーテストを実行
+2025-08-31 22:48:56.446 JST
+DNS レート制限テストを開始します {"timestamp":"2025-08-31T13:48:56.444Z"}
+2025-08-31 22:48:56.446 JST
+Cloudflare (1.1.1.1) のテストを開始 {"timestamp":"2025-08-31T13:48:56.445Z"}
+2025-08-31 22:48:56.446 JST
+Cloudflare: 1 QPS でテスト実行中... {"timestamp":"2025-08-31T13:48:56.445Z"}
+2025-08-31 22:48:56.447 JST
+Starting rate test for Cloudflare at 1 QPS
+2025-08-31 22:49:26.543 JST
+Completed test for Cloudflare: 30 queries in 30.1s (1.0 QPS)
+2025-08-31 22:49:26.544 JST
+Cloudflare 1 QPS テスト完了 {"avgResponseTime":"16.55ms","rateLimited":false,"successRate":"66.7%","timestamp":"2025-08-31T13:49:26.542Z","totalQueries":30}
+2025-08-31 22:49:28.546 JST
+Cloudflare: 5 QPS でテスト実行中... {"timestamp":"2025-08-31T13:49:28.544Z"}
+2025-08-31 22:49:28.546 JST
+Starting rate test for Cloudflare at 5 QPS
+2025-08-31 22:49:58.635 JST
+Completed test for Cloudflare: 149 queries in 30.1s (5.0 QPS)
+2025-08-31 22:49:58.636 JST
+Cloudflare 5 QPS テスト完了 {"avgResponseTime":"10.79ms","rateLimited":false,"successRate":"69.8%","timestamp":"2025-08-31T13:49:58.635Z","totalQueries":149}
+2025-08-31 22:50:00.639 JST
+Cloudflare: 10 QPS でテスト実行中... {"timestamp":"2025-08-31T13:50:00.638Z"}
+2025-08-31 22:50:00.639 JST
+Starting rate test for Cloudflare at 10 QPS
+2025-08-31 22:50:30.733 JST
+Completed test for Cloudflare: 299 queries in 30.1s (9.9 QPS)
+2025-08-31 22:50:30.733 JST
+Cloudflare 10 QPS テスト完了 {"avgResponseTime":"7.82ms","rateLimited":false,"successRate":"69.9%","timestamp":"2025-08-31T13:50:30.731Z","totalQueries":299}
+2025-08-31 22:50:32.736 JST
+Cloudflare: 25 QPS でテスト実行中... {"timestamp":"2025-08-31T13:50:32.734Z"}
+2025-08-31 22:50:32.736 JST
+Starting rate test for Cloudflare at 25 QPS
+2025-08-31 22:51:02.785 JST
+Completed test for Cloudflare: 736 queries in 30.0s (24.5 QPS)
+2025-08-31 22:51:02.785 JST
+Cloudflare 25 QPS テスト完了 {"avgResponseTime":"5.29ms","rateLimited":false,"successRate":"69.8%","timestamp":"2025-08-31T13:51:02.784Z","totalQueries":736}
+2025-08-31 22:51:04.788 JST
+Cloudflare: 50 QPS でテスト実行中... {"timestamp":"2025-08-31T13:51:04.787Z"}
+2025-08-31 22:51:04.788 JST
+Starting rate test for Cloudflare at 50 QPS
+2025-08-31 22:51:34.860 JST
+Completed test for Cloudflare: 1449 queries in 30.1s (48.2 QPS)
+2025-08-31 22:51:34.861 JST
+Cloudflare 50 QPS テスト完了 {"avgResponseTime":"4.32ms","rateLimited":false,"successRate":"70.0%","timestamp":"2025-08-31T13:51:34.859Z","totalQueries":1449}
+2025-08-31 22:51:36.863 JST
+Cloudflare: 100 QPS でテスト実行中... {"timestamp":"2025-08-31T13:51:36.861Z"}
+2025-08-31 22:51:36.863 JST
+Starting rate test for Cloudflare at 100 QPS
+2025-08-31 22:52:06.928 JST
+Completed test for Cloudflare: 2361 queries in 30.1s (78.5 QPS)
+2025-08-31 22:52:06.929 JST
+Cloudflare 100 QPS テスト完了 {"avgResponseTime":"3.66ms","rateLimited":false,"successRate":"70.0%","timestamp":"2025-08-31T13:52:06.928Z","totalQueries":2361}
+2025-08-31 22:52:08.932 JST
+Cloudflare のテスト完了 {"timestamp":"2025-08-31T13:52:08.930Z"}
+2025-08-31 22:52:13.935 JST
+Google (8.8.8.8) のテストを開始 {"timestamp":"2025-08-31T13:52:13.933Z"}
+2025-08-31 22:52:13.935 JST
+Google: 1 QPS でテスト実行中... {"timestamp":"2025-08-31T13:52:13.933Z"}
+2025-08-31 22:52:13.935 JST
+Starting rate test for Google at 1 QPS
+2025-08-31 22:52:43.950 JST
+Completed test for Google: 30 queries in 30.0s (1.0 QPS)
+2025-08-31 22:52:43.950 JST
+Google 1 QPS テスト完了 {"avgResponseTime":"15.65ms","rateLimited":false,"successRate":"66.7%","timestamp":"2025-08-31T13:52:43.948Z","totalQueries":30}
+2025-08-31 22:52:45.952 JST
+Google: 5 QPS でテスト実行中... {"timestamp":"2025-08-31T13:52:45.950Z"}
+2025-08-31 22:52:45.952 JST
+Starting rate test for Google at 5 QPS
+2025-08-31 22:53:16.046 JST
+Completed test for Google: 151 queries in 30.1s (5.0 QPS)
+2025-08-31 22:53:16.046 JST
+Google 5 QPS テスト完了 {"avgResponseTime":"11.38ms","rateLimited":false,"successRate":"68.9%","timestamp":"2025-08-31T13:53:16.045Z","totalQueries":151}
+2025-08-31 22:53:18.048 JST
+Google: 10 QPS でテスト実行中... {"timestamp":"2025-08-31T13:53:18.047Z"}
+2025-08-31 22:53:18.048 JST
+Starting rate test for Google at 10 QPS
+2025-08-31 22:53:48.130 JST
+Completed test for Google: 297 queries in 30.1s (9.9 QPS)
+2025-08-31 22:53:48.130 JST
+Google 10 QPS テスト完了 {"avgResponseTime":"3.31ms","rateLimited":false,"successRate":"69.7%","timestamp":"2025-08-31T13:53:48.128Z","totalQueries":297}
+2025-08-31 22:53:50.133 JST
+Google: 25 QPS でテスト実行中... {"timestamp":"2025-08-31T13:53:50.131Z"}
+2025-08-31 22:53:50.133 JST
+Starting rate test for Google at 25 QPS
+2025-08-31 22:54:20.200 JST
+Completed test for Google: 757 queries in 30.1s (25.2 QPS)
+2025-08-31 22:54:20.200 JST
+Google 25 QPS テスト完了 {"avgResponseTime":"3.33ms","rateLimited":false,"successRate":"69.9%","timestamp":"2025-08-31T13:54:20.200Z","totalQueries":757}
+2025-08-31 22:54:22.203 JST
+Google: 50 QPS でテスト実行中... {"timestamp":"2025-08-31T13:54:22.202Z"}
+2025-08-31 22:54:22.203 JST
+Starting rate test for Google at 50 QPS
+2025-08-31 22:54:52.251 JST
+Completed test for Google: 1462 queries in 30.0s (48.7 QPS)
+2025-08-31 22:54:52.255 JST
+Google 50 QPS テスト完了 {"avgResponseTime":"2.82ms","rateLimited":false,"successRate":"70.0%","timestamp":"2025-08-31T13:54:52.250Z","totalQueries":1462}
+2025-08-31 22:54:54.255 JST
+Google: 100 QPS でテスト実行中... {"timestamp":"2025-08-31T13:54:54.253Z"}
+2025-08-31 22:54:54.255 JST
+Starting rate test for Google at 100 QPS
+2025-08-31 22:55:24.312 JST
+Completed test for Google: 2415 queries in 30.1s (80.3 QPS)
+2025-08-31 22:55:24.312 JST
+Google 100 QPS テスト完了 {"avgResponseTime":"2.54ms","rateLimited":false,"successRate":"69.9%","timestamp":"2025-08-31T13:55:24.311Z","totalQueries":2415}
+2025-08-31 22:55:26.315 JST
+Google のテスト完了 {"timestamp":"2025-08-31T13:55:26.313Z"}
+2025-08-31 22:55:31.320 JST
+Quad9 (9.9.9.9) のテストを開始 {"timestamp":"2025-08-31T13:55:31.318Z"}
+2025-08-31 22:55:31.320 JST
+Quad9: 1 QPS でテスト実行中... {"timestamp":"2025-08-31T13:55:31.319Z"}
+2025-08-31 22:55:31.320 JST
+Starting rate test for Quad9 at 1 QPS
+2025-08-31 22:56:01.403 JST
+Completed test for Quad9: 31 queries in 30.1s (1.0 QPS)
+2025-08-31 22:56:01.403 JST
+Quad9 1 QPS テスト完了 {"avgResponseTime":"10.4ms","rateLimited":false,"successRate":"64.5%","timestamp":"2025-08-31T13:56:01.401Z","totalQueries":31}
+2025-08-31 22:56:03.405 JST
+Quad9: 5 QPS でテスト実行中... {"timestamp":"2025-08-31T13:56:03.403Z"}
+2025-08-31 22:56:03.405 JST
+Starting rate test for Quad9 at 5 QPS
+2025-08-31 22:56:33.481 JST
+Completed test for Quad9: 150 queries in 30.1s (5.0 QPS)
+2025-08-31 22:56:33.481 JST
+Quad9 5 QPS テスト完了 {"avgResponseTime":"7.14ms","rateLimited":false,"successRate":"69.3%","timestamp":"2025-08-31T13:56:33.480Z","totalQueries":150}
+2025-08-31 22:56:35.483 JST
+Quad9: 10 QPS でテスト実行中... {"timestamp":"2025-08-31T13:56:35.481Z"}
+2025-08-31 22:56:35.483 JST
+Starting rate test for Quad9 at 10 QPS
+2025-08-31 22:57:05.545 JST
+Completed test for Quad9: 300 queries in 30.1s (10.0 QPS)
+2025-08-31 22:57:05.546 JST
+Quad9 10 QPS テスト完了 {"avgResponseTime":"4.78ms","rateLimited":false,"successRate":"70.0%","timestamp":"2025-08-31T13:57:05.544Z","totalQueries":300}
+2025-08-31 22:57:07.549 JST
+Quad9: 25 QPS でテスト実行中... {"timestamp":"2025-08-31T13:57:07.547Z"}
+2025-08-31 22:57:07.549 JST
+Starting rate test for Quad9 at 25 QPS
+2025-08-31 22:57:37.604 JST
+Completed test for Quad9: 763 queries in 30.1s (25.4 QPS)
+2025-08-31 22:57:37.604 JST
+Quad9 25 QPS テスト完了 {"avgResponseTime":"3.23ms","rateLimited":false,"successRate":"69.9%","timestamp":"2025-08-31T13:57:37.603Z","totalQueries":763}
+2025-08-31 22:57:39.606 JST
+Quad9: 50 QPS でテスト実行中... {"timestamp":"2025-08-31T13:57:39.605Z"}
+2025-08-31 22:57:39.606 JST
+Starting rate test for Quad9 at 50 QPS
+2025-08-31 22:58:09.659 JST
+Completed test for Quad9: 1464 queries in 30.1s (48.7 QPS)
+2025-08-31 22:58:09.660 JST
+Quad9 50 QPS テスト完了 {"avgResponseTime":"2.42ms","rateLimited":false,"successRate":"70.0%","timestamp":"2025-08-31T13:58:09.658Z","totalQueries":1464}
+2025-08-31 22:58:11.662 JST
+Quad9: 100 QPS でテスト実行中... {"timestamp":"2025-08-31T13:58:11.660Z"}
+2025-08-31 22:58:11.662 JST
+Starting rate test for Quad9 at 100 QPS
+2025-08-31 22:58:41.727 JST
+Completed test for Quad9: 2375 queries in 30.1s (79.0 QPS)
+2025-08-31 22:58:41.727 JST
+Quad9 100 QPS テスト完了 {"avgResponseTime":"2.73ms","rateLimited":false,"successRate":"69.9%","timestamp":"2025-08-31T13:58:41.726Z","totalQueries":2375}
+2025-08-31 22:58:43.730 JST
+Quad9 のテスト完了 {"timestamp":"2025-08-31T13:58:43.729Z"}
+2025-08-31 22:58:51.109 JST
+============================================================
+2025-08-31 22:58:51.109 JST
+DNS レート制限調査結果サマリー
+2025-08-31 22:58:51.109 JST
+============================================================
+2025-08-31 22:58:51.109 JST
+テスト実行時間: 9.9 分
+2025-08-31 22:58:51.109 JST
+【Cloudflare】
+2025-08-31 22:58:51.109 JST
+レート制限: テスト範囲内で未検出
+2025-08-31 22:58:51.109 JST
+- テスト範囲内でレート制限は検出されませんでした
+2025-08-31 22:58:51.109 JST
+- 最高テストQPS: 100 (成功率: 70.0%)
+2025-08-31 22:58:51.109 JST
+【Google】
+2025-08-31 22:58:51.109 JST
+レート制限: テスト範囲内で未検出
+2025-08-31 22:58:51.109 JST
+- テスト範囲内でレート制限は検出されませんでした
+2025-08-31 22:58:51.109 JST
+- 最高テストQPS: 100 (成功率: 69.9%)
+2025-08-31 22:58:51.109 JST
+【Quad9】
+2025-08-31 22:58:51.109 JST
+レート制限: テスト範囲内で未検出
+2025-08-31 22:58:51.109 JST
+- テスト範囲内でレート制限は検出されませんでした
+2025-08-31 22:58:51.109 JST
+- 最高テストQPS: 100 (成功率: 69.9%)
+2025-08-31 22:58:51.109 JST
+詳細な結果は results/ ディレクトリに保存されました。
+2025-08-31 22:58:51.109 JST
+============================================================
